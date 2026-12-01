@@ -3,6 +3,9 @@
 Saywave is a macOS dictation app. Record from anywhere, transcribe with local Whisper or OpenAI,
 then review, transform, copy, or insert the text into another app.
 
+**Status:** a personal project, shared as-is. I'm not taking bug reports, feature requests, or pull
+requests, but you're welcome to fork it under the [MIT license](LICENSE).
+
 ## Before you start
 
 Saywave currently requires:
