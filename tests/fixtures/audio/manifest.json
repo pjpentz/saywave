@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "fixtures": [
+    {
+      "id": "known-phrase",
+      "file": "known.wav",
+      "sha256": "b3414f5a19f4b794bd7ab3556d36270a3bc6fe3fbd8d8d75130d8f74b55a5439",
+      "expectedText": "Saywave fixture audio confirms the recording boundary.",
+      "durationSeconds": 3.270625,
+      "format": {
+        "container": "wav",
+        "codec": "pcm_s16le",
+        "sampleRate": 16000,
+        "channels": 1
+      },
+      "provenance": "Locally synthesized macOS Samantha voice; see README.md. No human speech or third-party recording."
+    },
+    {
+      "id": "silence",
+      "file": "silence.wav",
+      "sha256": "2425661802c44650806c57c84311fbc24fa8e685a46be6207626da2e004c68f0",
+      "expectedText": null,
+      "durationSeconds": 1,
+      "format": {
+        "container": "wav",
+        "codec": "pcm_s16le",
+        "sampleRate": 16000,
+        "channels": 1
+      },
+      "provenance": "Locally generated PCM silence with FFmpeg; see README.md."
+    },
+    {
+      "id": "too-short",
+      "file": "too-short.wav",
+      "sha256": "8687048afa759a2ad185ee964edbb9a8bb8a921eaa3804a505a41b0e972111d5",
+      "expectedText": null,
+      "durationSeconds": 0.05,
+      "format": {
+        "container": "wav",
+        "codec": "pcm_s16le",
+        "sampleRate": 16000,
+        "channels": 1
+      },
+      "provenance": "Locally generated 50 ms PCM silence with FFmpeg; see README.md."
+    }
+  ]
+}

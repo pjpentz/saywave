@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Saywave</title>
+    <script>
+      ;(() => {
+        const preference = localStorage.getItem('theme-preference') || 'system'
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+        document.documentElement.classList.toggle(
+          'dark',
+          preference === 'dark' || (preference === 'system' && prefersDark)
+        )
+      })()
+    </script>
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/onboarding.tsx"></script>
+  </body>
+</html>

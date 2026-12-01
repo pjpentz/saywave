@@ -1,0 +1,18 @@
+{
+  "runtime": "whisper.cpp v1.5.0 CPU/Accelerate CLI",
+  "sourcePackage": "whisper-node@1.1.1",
+  "sourcePackageIntegrity": "sha512-s1czx7pL0g63QOz0X9oAu7vOf4GzmFfQIy6J7msOAH5Yyiy+4a3w6+Uv0hiHvHkfBWk/+hG8nY3VEFdIapF83g==",
+  "provenance": "whisper.cpp v1.5.0 source embedded by whisper-node@1.1.1, rebuilt with Apple Command Line Tools using make WHISPER_NO_METAL=1 main",
+  "platform": "darwin",
+  "architecture": "arm64",
+  "path": "darwin-arm64/whisper-cli",
+  "size": 870296,
+  "sha256": "24ee060543fde6616af5e18b5f2ca0f2104bc84c7a95c4bbb5b66521e508b891",
+  "runtimeCompilation": false,
+  "metal": {
+    "enabled": false,
+    "precompiledLibrary": null,
+    "sourceShaderIncluded": false
+  },
+  "license": "licenses/whisper.cpp-MIT.txt"
+}

@@ -1,0 +1,783 @@
+.onboarding-root {
+  --onboarding-accent: rgb(var(--color-onboarding-accent));
+  box-sizing: border-box;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: rgb(var(--color-onboarding-window-surface));
+  color: rgb(var(--color-text-icon-5));
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.onboarding-root *,
+.onboarding-root *::before,
+.onboarding-root *::after {
+  box-sizing: border-box;
+}
+
+.onboarding-window {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  background: rgb(var(--color-onboarding-window-surface));
+}
+
+.onboarding-drag-region {
+  height: 44px;
+  flex: 0 0 44px;
+  border-bottom: 1px solid rgb(var(--color-border-1));
+  -webkit-app-region: drag;
+}
+
+.onboarding-intro .onboarding-drag-region {
+  border-bottom: 0;
+}
+
+.onboarding-screen {
+  display: flex;
+  min-height: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  animation: onboarding-screen-in 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.onboarding-content {
+  display: flex;
+  min-height: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+}
+
+.onboarding-intro-content {
+  justify-content: flex-end;
+  gap: 2px;
+  padding: 10px 24px 0;
+}
+
+.onboarding-header {
+  min-width: 0;
+}
+
+.onboarding-title {
+  margin: 0;
+  overflow: hidden;
+  color: rgb(var(--color-text-icon-5));
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 24px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.onboarding-subtitle {
+  margin: 4px 0 0;
+  overflow: hidden;
+  color: rgb(var(--color-text-icon-3));
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.onboarding-wordmark {
+  margin: 0;
+  color: rgb(var(--color-text-icon-5));
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 32px;
+}
+
+.onboarding-tagline {
+  margin: 0;
+  color: rgb(var(--color-text-icon-3));
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* Full-bleed slot for the real Classic dictation tape; the canvas paints its
+   own palette, so this only reserves and clips the band. */
+.onboarding-visualizer {
+  height: 128px;
+  flex: 0 0 128px;
+  /* Sit the band 16px higher, tucked under the (borderless) intro drag
+     region; drag regions are element-bound, so the overlap stays draggable. */
+  margin-top: -16px;
+  overflow: hidden;
+}
+
+.onboarding-visualizer-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.onboarding-footer {
+  display: flex;
+  min-height: 68px;
+  flex: 0 0 68px;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 16px 24px 20px;
+}
+
+.onboarding-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.onboarding-primary,
+.onboarding-ghost,
+.onboarding-option,
+.onboarding-install,
+.onboarding-inline-action,
+.onboarding-copy,
+.onboarding-settings-link {
+  -webkit-app-region: no-drag;
+}
+
+.onboarding-primary {
+  min-width: 68px;
+  height: 32px;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(var(--color-primary-1));
+  color: rgb(var(--color-text-icon-1));
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 16px;
+  padding: 8px 16px;
+  transition:
+    background-color 150ms,
+    opacity 150ms;
+}
+
+.onboarding-primary:hover:not(:disabled) {
+  background: rgb(var(--color-primary-2));
+}
+
+.onboarding-primary:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+
+.onboarding-primary:focus-visible,
+.onboarding-ghost:focus-visible,
+.onboarding-install:focus-visible,
+.onboarding-inline-action:focus-visible,
+.onboarding-copy:focus-visible,
+.onboarding-option:focus-visible,
+.onboarding-settings-link:focus-visible,
+.onboarding-key-input:focus-visible {
+  outline: 2px solid rgb(var(--color-border-5));
+  outline-offset: 2px;
+}
+
+/* Navigation ghost (Back): plain text one shade lighter than the
+   default, with no underline, border, background, or accent. */
+.onboarding-ghost,
+.onboarding-settings-link {
+  border: 0;
+  background: transparent;
+  color: rgb(var(--color-text-icon-4));
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+.onboarding-ghost {
+  height: 32px;
+  padding: 8px 0;
+  text-align: left;
+  text-decoration: none;
+}
+
+.onboarding-settings-link {
+  padding: 4px 0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.onboarding-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.onboarding-option,
+.onboarding-model-card,
+.onboarding-action-card {
+  width: 100%;
+  border-radius: 8px;
+  background: rgb(var(--color-onboarding-card-surface));
+}
+
+.onboarding-option {
+  display: flex;
+  min-height: 56px;
+  align-items: flex-start;
+  justify-content: space-between;
+  border: 1.5px solid transparent;
+  color: inherit;
+  cursor: pointer;
+  padding: 8px 16px;
+  text-align: left;
+}
+
+.onboarding-option-selected {
+  border-color: rgb(var(--color-border-5));
+}
+
+.onboarding-option-label {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.onboarding-option-title,
+.onboarding-model-name {
+  overflow: hidden;
+  color: rgb(var(--color-text-icon-5));
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 24px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.onboarding-option-detail,
+.onboarding-card-copy,
+.onboarding-caption,
+.onboarding-model-detail,
+.onboarding-status-detail {
+  color: rgb(var(--color-text-icon-3));
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+}
+
+.onboarding-option-detail,
+.onboarding-card-copy,
+.onboarding-status-detail {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.onboarding-radio {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+  margin: 5px 0 0 12px;
+  border: 1px solid rgb(var(--color-border-5));
+  border-radius: 50%;
+}
+
+.onboarding-option-selected .onboarding-radio::after {
+  position: absolute;
+  inset: 2.5px;
+  border-radius: 50%;
+  background: rgb(var(--color-text-icon-5));
+  content: '';
+}
+
+.onboarding-key-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 8px;
+}
+
+.onboarding-label {
+  color: rgb(var(--color-text-icon-4));
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.onboarding-key-wrap {
+  position: relative;
+}
+
+.onboarding-key-input {
+  width: 100%;
+  height: 48px;
+  border: 1.5px solid rgb(var(--color-border-3));
+  border-radius: 8px;
+  outline: none;
+  background: rgb(var(--color-onboarding-window-surface));
+  color: rgb(var(--color-text-icon-5));
+  font: inherit;
+  font-size: 14px;
+  padding: 12px 42px 12px 16px;
+}
+
+.onboarding-key-input[aria-invalid='true'] {
+  border-color: rgb(var(--color-status-error));
+}
+
+.onboarding-key-trail {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  display: flex;
+  transform: translateY(-50%);
+  color: rgb(var(--color-text-icon-4));
+}
+
+.onboarding-caption {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+}
+
+.onboarding-caption span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.onboarding-error {
+  margin: 0;
+  color: rgb(var(--color-status-error));
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.onboarding-model-card {
+  position: relative;
+  display: flex;
+  min-height: 57px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  padding: 8px 16px;
+}
+
+.onboarding-model-row {
+  display: flex;
+  width: 100%;
+  min-height: 40px;
+  align-items: center;
+  gap: 8px;
+}
+
+.onboarding-model-copy {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.onboarding-model-name {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.onboarding-model-size {
+  color: rgb(var(--color-text-icon-3));
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.onboarding-in-use {
+  border: 1px solid rgb(var(--color-border-3));
+  border-radius: 4px;
+  background: transparent;
+  color: rgb(var(--color-text-icon-3));
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0 6px;
+}
+
+.onboarding-model-detail {
+  display: flex;
+  gap: 16px;
+}
+
+.onboarding-meter-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.onboarding-dots {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.onboarding-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgb(var(--color-secondary-3));
+}
+
+.onboarding-dot-on {
+  background: rgb(var(--color-text-icon-5));
+}
+
+.onboarding-install,
+.onboarding-inline-action,
+.onboarding-copy {
+  display: inline-flex;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 1px solid rgb(var(--color-secondary-3));
+  border-radius: 999px;
+  background: transparent;
+  color: rgb(var(--color-text-icon-5));
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 16px;
+  padding: 8px 16px;
+  white-space: nowrap;
+}
+
+.onboarding-install {
+  min-width: 72px;
+}
+
+.onboarding-progress {
+  width: 100%;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgb(var(--color-secondary-3));
+}
+
+.onboarding-install-progress {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 8px;
+}
+
+.onboarding-install-progress .onboarding-progress {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.onboarding-progress-label {
+  width: 31px;
+  flex: 0 0 31px;
+  color: rgb(var(--color-text-icon-3));
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  text-align: center;
+}
+
+.onboarding-progress-fill {
+  /* The fill is a <span>. Left inline it took neither the percentage width nor the full height,
+     so the bar drew an empty track at every percentage - the fill was not merely thin, it was
+     never painted. Blockifying it is what makes the download legible as progress. */
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: rgb(var(--color-text-icon-5));
+  transition: width 150ms linear;
+}
+
+.onboarding-action-card {
+  display: flex;
+  min-height: 92px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px;
+}
+
+.onboarding-action-card-flash {
+  animation: onboarding-card-flash 600ms ease-out;
+}
+
+.onboarding-card-copy {
+  width: 100%;
+  white-space: normal;
+}
+
+.onboarding-status-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: rgb(var(--color-text-icon-5));
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+.onboarding-level {
+  display: flex;
+  width: 100%;
+  height: 24px;
+  align-items: center;
+  gap: 3px;
+}
+
+.onboarding-level-bar {
+  min-width: 3px;
+  flex: 1 1 0;
+  border-radius: 999px;
+  /* One neutral weight for every bar. The scrolling history supplies the
+     motion, so a per-bar height transition would only smear it. */
+  background: rgb(var(--color-text-icon-3));
+}
+
+.onboarding-try-content {
+  gap: 20px;
+}
+
+.onboarding-instruction {
+  display: flex;
+  height: 28px;
+  flex: 0 0 28px;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+  color: rgb(var(--color-text-icon-5));
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.onboarding-instruction-success {
+  width: 100%;
+  gap: 6px;
+}
+
+.onboarding-success-copy {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.onboarding-success-mark {
+  display: inline-flex;
+  width: 20px;
+  height: 20px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgb(var(--color-onboarding-success-surface));
+  color: rgb(var(--color-onboarding-success-text));
+}
+
+.onboarding-success-label {
+  color: rgb(var(--color-onboarding-success-text));
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.onboarding-keycap {
+  display: inline-flex;
+  height: 22px;
+  align-items: center;
+  border: 1.5px solid rgb(var(--color-border-3));
+  border-radius: 4px;
+  padding: 0 8px;
+  color: rgb(var(--color-text-icon-4));
+  font-size: 12px;
+  line-height: 10px;
+}
+
+.onboarding-target {
+  display: flex;
+  min-height: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1.5px solid rgb(var(--color-border-3));
+  border-radius: 8px;
+  background: rgb(var(--color-onboarding-try-target-surface));
+  transition:
+    border-color 150ms,
+    box-shadow 150ms;
+}
+
+.onboarding-target-live {
+  border-color: rgb(var(--color-border-4));
+}
+
+.onboarding-target-transcribing {
+  border-color: rgb(var(--color-border-5));
+  box-shadow: 0 0 0 1px rgb(var(--color-border-5) / 0.14);
+}
+
+.onboarding-target-header {
+  display: flex;
+  height: 28px;
+  flex: 0 0 28px;
+  align-items: center;
+  gap: 5px;
+  border-bottom: 1px solid rgb(var(--color-border-1));
+  background: rgb(var(--color-onboarding-try-header-surface));
+  padding: 0 10px;
+}
+
+.onboarding-target-header i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgb(var(--color-text-icon-2));
+}
+
+.onboarding-target-body {
+  position: relative;
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 12px 15px;
+  color: rgb(var(--color-text-icon-5));
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  outline: none;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.onboarding-target-placeholder {
+  color: rgb(var(--color-text-icon-2));
+}
+
+.onboarding-caret {
+  display: inline-block;
+  width: 1px;
+  height: 16px;
+  margin-left: 1px;
+  transform: translateY(3px);
+  background: rgb(var(--color-text-icon-5));
+  animation: onboarding-caret-blink 1s steps(1) infinite;
+}
+
+.onboarding-copy {
+  height: 28px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: rgb(var(--color-text-icon-4));
+  font-size: 12px;
+  padding: 6px 0;
+}
+
+.onboarding-target-body > .onboarding-copy {
+  position: absolute;
+  right: 12px;
+  bottom: 8px;
+}
+
+.onboarding-hotkey-conflict {
+  position: absolute;
+  z-index: 4;
+  top: 52px;
+  right: 20px;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 48px;
+  padding: 8px 10px 8px 12px;
+  border: 1px solid rgb(var(--color-border-2));
+  border-radius: 10px;
+  background: rgb(var(--color-onboarding-card-surface));
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.12);
+  color: rgb(var(--color-text-icon-4));
+  font-size: 12px;
+}
+
+.onboarding-spinner {
+  width: 15px;
+  height: 15px;
+  border: 1.5px solid rgb(var(--color-secondary-3));
+  border-top-color: rgb(var(--color-text-icon-5));
+  border-radius: 50%;
+  animation: onboarding-spin 750ms linear infinite;
+}
+
+.onboarding-loading {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes onboarding-screen-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes onboarding-caret-blink {
+  0%,
+  48% {
+    opacity: 1;
+  }
+  49%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes onboarding-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes onboarding-card-flash {
+  0% {
+    box-shadow: 0 0 0 2px rgb(var(--color-border-5) / 0.35);
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .onboarding-screen {
+    animation: none;
+  }
+  .onboarding-caret {
+    animation-duration: 1.6s;
+  }
+  .onboarding-spinner {
+    animation-duration: 1.2s;
+  }
+  .onboarding-primary,
+  .onboarding-progress-fill,
+  .onboarding-target {
+    transition-duration: 0.01ms;
+  }
+}

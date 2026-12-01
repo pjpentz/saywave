@@ -1,0 +1,12 @@
+out
+dist
+pnpm-lock.yaml
+LICENSE.md
+tsconfig.json
+tsconfig.*.json
+
+# Exact copy from Electron's distribution; keep the upstream bytes unchanged.
+resources/licenses/ELECTRON-CHROMIUM-LICENSES.html
+
+# Temporary release-workflow ledger; retained only until the release workflow finishes.
+docs/repository-audit.md

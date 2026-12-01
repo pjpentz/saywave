@@ -1,0 +1,36 @@
+node_modules
+dist
+out
+.DS_Store
+.eslintcache
+*.log*
+*.tsbuildinfo
+coverage
+.vite
+
+# Local configuration and credentials
+/Reset Saywave for Testing.command
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local coding-agent state
+.claude/settings.local.json
+.claude/worktrees/
+.codex/
+
+# Disposable application/test profiles and generated fixture evidence
+.saywave
+saywave-e2e-profile
+e2e-artifacts
+packaged-smoke-*.json
+
+# Model files (downloaded by users via Settings UI)
+models/*.bin
+models/*.gguf
+models/llm/*.gguf
+models/temp/
+*.partial
+*.part

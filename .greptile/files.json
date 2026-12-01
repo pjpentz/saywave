@@ -1,0 +1,8 @@
+{
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "description": "Canonical architecture, security, testing, and contribution instructions for this repository"
+    }
+  ]
+}
